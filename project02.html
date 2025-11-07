@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Shop</title>
+
+  
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+ 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #e9cbb8;
+      border: 40px solid #552f00;
+      color: #3b2b26;
+    }
+
+    a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      margin-left: 90px;
+      transition: all 0.3s ease;
+    }
+
+    a:hover {
+      color: #3b2b26;
+      background: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+
+     .navbar {
+        height: 90px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 50px 50px;
+
+    }
+
+
+
+    .navbar img {
+      height: 70px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .fa {
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+ 
+    .slide {
+      position: relative;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .slide img {
+      width: 100%;
+     
+      object-fit: cover;
+      display: block;
+      position: relative;
+      
+    
+      
+    }
+
+    .slide-content {
+      position: absolute;
+      top: 60%;
+      left: 8%;
+      transform: translateY(-50%);
+      color: #fff;
+      max-width: 450px;
+      text-align: left;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .slide-content h3 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .slide-content h1 {
+      font-size: 60px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .slide-content p {
+      font-size: 18px;
+      margin-bottom: 25px;
+      color: #f0e4dc;
+      line-height: 1.5;
+    }
+
+ 
+    .btn {
+      background-color: #ffffff;
+      color: #3b2b26;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #cb995d;
+      color: #000;
+    }
+
+
+    section {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #461f00;
+    }
+
+    p {
+      color: #5a4a42;
+      margin-bottom: 30px;
+    }
+
+    .categories-container,
+    .shakes-container,
+    .blogs-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+
+    .category, .shake, .blog {
+      background-color: #f9e4d6;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .category:hover, .shake:hover, .blog:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .category img, .shake img, .blog img {
+      width: 100%;
+      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+
+    footer {
+      background-color: #1e1b1b;
+      color: #f3e1d3;
+      padding: 50px 20px 20px;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-bottom: 1px solid #7c6e66;
+      padding-bottom: 30px;
+    }
+
+    .footer-col {
+      flex: 1 1 200px;
+      margin: 10px;
+    }
+
+    .footer-col h3 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: #cdbcb0;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul li a:hover {
+      color: #fff;
+    }
+.social-icons{
+    display: block;
+
+}
+    .social-icons a {
+     
+      color: #cdbcb0;
+      margin-right: 10px;
+      font-size: 1.3rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      background-color: #3b2b26;
+      padding: 15px 0;
+    }
+
+    .footer-bottom a {
+      color: #e0c7b2;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+  
+    @media (max-width: 992px) {
+      .footer-container {
+        justify-content: space-around;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar img {
+        height: 40px;
+      }
+
+      .navbar a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+
+      .slide-content {
+        left: 5%;
+        top: 45%;
+        max-width: 80%;
+      }
+
+      .slide-content h1 {
+        font-size: 40px;
+      }
+
+      .slide-content p {
+        font-size: 16px;
+      }
+
+      .category, .shake, .blog { width: 45%; }
+
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-col { margin-bottom: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+         flex-direction: column; 
+         align-items: flex-start;
+         }
+      .nav-links { 
+        margin-top: 10px; 
+        flex-wrap: wrap; }
+      .navbar a {
+         margin: 5px 10px 0 0; }
+
+      .slide-content {
+        left: 5%;
+        top: 50%;
+        max-width: 90%;
+      }
+
+      .slide-content h3 {
+        font-size: 18px;
+      }
+
+      .slide-content h1 {
+        font-size: 28px;
+      }
+
+      .slide-content p {
+        font-size: 14px;
+      }
+
+      .category, .shake, .blog { width: 100%; 
+      }
+      h2 { 
+        font-size: 1.3rem; 
+      }
+      .btn { 
+        width: 100%; 
+      }
+
+      .footer-bottom a {
+        display: block;
+        margin: 5px 0;
+      }
+    }
+    h3{
+        color: #aa6134;
+    }
+    h1{
+        color: #e9cbb8;
+    }
+    
+  </style>
+</head>
+
+<body>
+
+
+  <div class="navbar">
+    <img src="/logo cofee.png" alt="Logo">
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Menu</a>
+      <a href="#">Blog</a>
+      <a href="#">Media</a>
+      <a href="#">Contact</a>
+      <i class="fa fa-search"></i>
+    </div>
+  </div>
+
+
+  <div class="slide">
+    <img src="/image slide.png" alt="Coffee Image">
+    
+    <div class="slide-content">
+      <h3>Freshly Roasted</h3>
+      <h1>COFFEE</h1>
+    
+      <button class="btn">Shop Now</button>
+    </div>
+  </div>
+
+
+  <section class="top-categories">
+    <h2>TOP CATEGORIES</h2>
+    <p>Explore The Recent Most Bought Drinks This Week</p>
+    <div class="categories-container">
+      <div class="category">
+        <img src="https://www.pamperedchef.com/iceberg/com/recipe/2131269-lg.jpg" alt="Coffee Mocha">
+        <h3>Coffee Mocha</h3>
+        <button class="btn">View More</button>
+      </div>
+      <div class="category">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfDs27x95keW56dMN4r5viuv3gJ-Cjwv7HLg&s" alt="Espresso Americano">
+        <h3>Espresso Americano</h3>
+        <button class="btn">View More</button>
+      </div>
+      <div class="category">
+        <img src="https://www.allrecipes.com/thmb/BmpkR1pEH4WBzHgoH-oMQloHZi8=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/8624835-how-to-make-a-cappuccino-beauty-4x3-0301-13d55eaad60b42058f24369c292d4ccb.jpg" alt="Cappuccino">
+        <h3>Cappuccino</h3>
+        <button class="btn">View More</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="top-shakes">
+    <h2>TOP MILK SHAKES</h2>
+    <p>Explore The Recent Most Bought Shakes This Week</p>
+    <div class="shakes-container">
+      <div class="shake">
+        <img src="https://sweetsimplemasala.com/wp-content/uploads/2022/03/MintCookieMilkshake_SweetSimpleMasala-1.jpg" alt="Mocha Shake">
+        <h3>Mocha Shake</h3>
+        <p>$20.00</p>
+        <button class="btn">BUY NOW</button>
+      </div>
+      <div class="shake">
+        <img src="https://png.pngtree.com/png-vector/20240626/ourmid/pngtree-blueberry-bliss-smoothie-png-image_12883695.png" alt="Lavender Shake">
+        <h3>Lavender Shake</h3>
+        <p>$20.00</p>
+        <button class="btn">BUY NOW</button>
+      </div>
+      <div class="shake">
+        <img src="https://bakingmischief.com/wp-content/uploads/2019/07/chocolate-milkshake-image-683x1024.jpg" alt="Caramel Shake">
+        <h3>Caramel Shake</h3>
+        <p>$20.00</p>
+        <button class="btn">BUY NOW</button>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="latest-blogs">
+    <h2>LATEST BLOGS</h2>
+    <p>Our baristas share their latest stories and coffee insights</p>
+    <div class="blogs-container">
+      <div class="blog">
+        <img src="https://urnex.com/media/magefan_blog/2019/10/FranceascoSanapo_CupTasting_JakubBrejdak-2_resized.jpg" alt="Coffee Blog">
+        <h3>Coffee Connoisseur</h3>
+        <p>Discover the art of brewing the perfect cup every time.</p>
+        <button class="btn">READ MORE</button>
+      </div>
+      <div class="blog">
+        <img src="https://media01.stockfood.com/largepreviews/MzcwNTYyMDk2/11953616-Slurping-coffee-tasters.jpg" alt="Latte Art">
+        <h3>Mastering Latte Art</h3>
+        <p>Learn how to create stunning latte designs like a pro.</p>
+        <button class="btn">READ MORE</button>
+      </div>
+      <div class="blog">
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4" alt="Sustainable Coffee">
+        <h3>Sustainable Coffee</h3>
+        <p>How our beans support eco-friendly farming practices.</p>
+        <button class="btn">READ MORE</button>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>Products</h3>
+        <ul>
+          <li><a href="#">Shoes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Category</h3>
+        <ul>
+          <li><a href="#">Men</a></li>
+          <li><a href="#">New In</a></li>
+          <li><a href="#">Weekly Pick</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Company Info</h3>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Payment Options</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Support</a></li>
+          <li><a href="#">Vouchers</a></li>
+          <li><a href="#">Size Charts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Follow us</h3>
+        <div class="social-icons">
+          <a href="#"><i class="fa fa-instagram"></i></a></br>
+          <a href="#"><i class="fa fa-facebook"></i></a></br>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <a href="#">Data settings</a>
+      <a href="#">Cookie settings</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Imprint</a>
+    </div>
+  </footer>
+
+</body>
+</html>
